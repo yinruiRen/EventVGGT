@@ -22,6 +22,8 @@ pip install -r requirements.txt
 ```
 
 Now, you can try to start the reasoning model.
+
+It is necessary to download the EventVGGT weights from [Hugging Face](https://huggingface.co/yinruiRen/EventVGGT/tree/main) in advance.
 ```bash
 python infer.py
 ```
