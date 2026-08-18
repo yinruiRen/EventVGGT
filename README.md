@@ -21,12 +21,36 @@ conda create -n EventVGGT python=3.10
 pip install -r requirements.txt
 ```
 
-Now, you can try to start the reasoning model.
+You can now run inference with the model.
 
-It is necessary to download the EventVGGT weights from [Hugging Face](https://huggingface.co/yinruiRen/EventVGGT/tree/main) in advance.
+Before running inference, download the EventVGGT weights (`checkpoint.pt`) from [Hugging Face](https://huggingface.co/yinruiRen/EventVGGT/tree/main). These weights were trained exclusively on the EventScape dataset.
 ```bash
 python infer.py
 ```
+
+To demonstrate the depth-to-point-cloud back-projection described in our paper, we provide sample data and the corresponding code:
+
+```text
+assets/sample/
+├── eventscape_event/  # Event image
+├── eventscape_rgb/    # RGB image
+├── predict_depth/     # Depth maps predicted by EventVGGT
+└── semantic/          # Semantic labels used to filter out sky regions
+```
+
+Run the following command with the `checkpoint_pose.pt` weights from [Hugging Face](https://huggingface.co/yinruiRen/EventVGGT/tree/main) to convert the depth map into a point cloud:
+
+```bash
+python depth2pointcloud.py --checkpoint /path/to/checkpoint_pose.pt
+```
+
+**Note:** `checkpoint_pose.pt` was trained by extending EventVGGT with the camera loss and point loss from [VGGT](https://github.com/facebookresearch/vggt). Because this checkpoint is additionally optimized for camera and point-cloud related tasks, its depth estimation performance may be worse during inference.
+
+## TODO
+
+- ✅ Release `infer.py`.
+- ✅ Release the weights trained on the EventScape dataset.
+- ⭕ Release the training code and evaluation code.
 
 ## Acknowledgements
 Thanks to [VGGT](https://github.com/facebookresearch/vggt/tree/main), our work, EventVGGT, is built upon this foundation.

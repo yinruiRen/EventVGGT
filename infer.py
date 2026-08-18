@@ -39,6 +39,7 @@ def load_model(checkpoint_path: str, device: str = "cuda",
 def predict_depth(model: torch.nn.Module, image_paths: list,
                   device: str = "cuda") -> np.ndarray:
     """Run depth prediction on a list of image paths. Returns [S, H, W]."""
+    # load_and_preprocess_images_mvsec also can be used here if the input data is from MVSEC dataset
     images = load_and_preprocess_images_eventscape(image_paths).to(device)
     images = images.unsqueeze(0)  # add frame dimension: [1, B, 3, 252, 504]
 
