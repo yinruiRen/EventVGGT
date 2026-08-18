@@ -53,7 +53,7 @@ python depth2pointcloud.py --checkpoint /path/to/checkpoint_pose.pt
 - ⭕ Release the training code and evaluation code.
 
 ## Acknowledgements
-Thanks to [VGGT](https://github.com/facebookresearch/vggt/tree/main), our work, EventVGGT, is built upon this foundation.
+Thanks to [VGGT](https://github.com/facebookresearch/vggt/tree/main), EventVGGT is built upon this foundation.
 
 ## Citation
 ```bash
